@@ -27,6 +27,7 @@ const {
 <template>
   <v-select
       v-model="visitType"
+      prepend-inner-icon="mdi-badge-account-alert-outline"
       :loading="status == 'pending'"
       label="Visit type"
       :items="items"

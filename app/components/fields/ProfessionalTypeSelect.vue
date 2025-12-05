@@ -28,6 +28,7 @@ const {
   <v-select
       v-model="professionalType"
       :loading="status == 'pending'"
+      prepend-inner-icon="mdi-doctor"
       label="Professional type"
       :items="items"
       variant="outlined"

@@ -49,13 +49,6 @@ declare namespace Components {
          */
         export type AppointmentTypeEnum = "initial" | "follow_up" | "control" | "emergency" | "telemedicine";
         /**
-         * GenericEnumResource
-         */
-        export interface GenericEnumResource {
-            value: string;
-            title: string;
-        }
-        /**
          * HealthProfessionalResource
          */
         export interface HealthProfessionalResource {
@@ -90,12 +83,12 @@ declare namespace Components {
         export interface StoreAppointmentRequest {
             customer_email: string; // email
             customer_phone_number?: string | null;
+            health_professional_id: number;
+            service_id: number;
             start_date_time: string; // date-time
             end_date_time: string; // date-time
             visit_format: /* VisitFormatEnum */ VisitFormatEnum;
             appointment_type: /* AppointmentTypeEnum */ AppointmentTypeEnum;
-            service_id: number;
-            health_professional_id: number;
         }
         /**
          * StoreHealthProfessionalRequest
@@ -228,13 +221,6 @@ declare namespace Paths {
             export type $404 = Components.Responses.ModelNotFoundException;
         }
     }
-    namespace GetAppointmentTypes {
-        namespace Responses {
-            export interface $200 {
-                data: /* GenericEnumResource */ Components.Schemas.GenericEnumResource[];
-            }
-        }
-    }
     namespace GetHealthProfessional {
         namespace Parameters {
             export type HealthProfessional = number;
@@ -249,13 +235,6 @@ declare namespace Paths {
             export type $404 = Components.Responses.ModelNotFoundException;
         }
     }
-    namespace GetProfessionalTypes {
-        namespace Responses {
-            export interface $200 {
-                data: /* GenericEnumResource */ Components.Schemas.GenericEnumResource[];
-            }
-        }
-    }
     namespace GetService {
         namespace Parameters {
             export type Service = number;
@@ -268,13 +247,6 @@ declare namespace Paths {
                 data: /* ServiceResource */ Components.Schemas.ServiceResource;
             }
             export type $404 = Components.Responses.ModelNotFoundException;
-        }
-    }
-    namespace GetVisitTypes {
-        namespace Responses {
-            export interface $200 {
-                data: /* GenericEnumResource */ Components.Schemas.GenericEnumResource[];
-            }
         }
     }
     namespace ListAppointments {
@@ -510,30 +482,6 @@ export interface OperationMethods {
     config?: AxiosRequestConfig  
   ): OperationResponse<Paths.DeleteAppointment.Responses.$204>
   /**
-   * getVisitTypes - Get list of visit types
-   */
-  'getVisitTypes'(
-    parameters?: Parameters<UnknownParamsObject> | null,
-    data?: any,
-    config?: AxiosRequestConfig  
-  ): OperationResponse<Paths.GetVisitTypes.Responses.$200>
-  /**
-   * getAppointmentTypes - Get list of appointment types
-   */
-  'getAppointmentTypes'(
-    parameters?: Parameters<UnknownParamsObject> | null,
-    data?: any,
-    config?: AxiosRequestConfig  
-  ): OperationResponse<Paths.GetAppointmentTypes.Responses.$200>
-  /**
-   * getProfessionalTypes - Get list of professional types
-   */
-  'getProfessionalTypes'(
-    parameters?: Parameters<UnknownParamsObject> | null,
-    data?: any,
-    config?: AxiosRequestConfig  
-  ): OperationResponse<Paths.GetProfessionalTypes.Responses.$200>
-  /**
    * listHealthProfessionals - List paginated health professionals ordered by most recent
    * 
    * Returns a paginated collection of health professionals for use in
@@ -644,7 +592,7 @@ export interface OperationMethods {
 }
 
 export interface PathsDictionary {
-  ['/api/appointments']: {
+  ['/appointments']: {
     /**
      * listAppointments - List paginated appointments ordered by most recent
      * 
@@ -668,7 +616,7 @@ export interface PathsDictionary {
       config?: AxiosRequestConfig  
     ): OperationResponse<Paths.CreateAppointment.Responses.$201>
   }
-  ['/api/appointments/{appointment}']: {
+  ['/appointments/{appointment}']: {
     /**
      * getAppointment - Get a single appointment by ID
      * 
@@ -702,37 +650,7 @@ export interface PathsDictionary {
       config?: AxiosRequestConfig  
     ): OperationResponse<Paths.DeleteAppointment.Responses.$204>
   }
-  ['/api/visit-types']: {
-    /**
-     * getVisitTypes - Get list of visit types
-     */
-    'get'(
-      parameters?: Parameters<UnknownParamsObject> | null,
-      data?: any,
-      config?: AxiosRequestConfig  
-    ): OperationResponse<Paths.GetVisitTypes.Responses.$200>
-  }
-  ['/api/appointment-types']: {
-    /**
-     * getAppointmentTypes - Get list of appointment types
-     */
-    'get'(
-      parameters?: Parameters<UnknownParamsObject> | null,
-      data?: any,
-      config?: AxiosRequestConfig  
-    ): OperationResponse<Paths.GetAppointmentTypes.Responses.$200>
-  }
-  ['/api/professional-types']: {
-    /**
-     * getProfessionalTypes - Get list of professional types
-     */
-    'get'(
-      parameters?: Parameters<UnknownParamsObject> | null,
-      data?: any,
-      config?: AxiosRequestConfig  
-    ): OperationResponse<Paths.GetProfessionalTypes.Responses.$200>
-  }
-  ['/api/health-professionals']: {
+  ['/health-professionals']: {
     /**
      * listHealthProfessionals - List paginated health professionals ordered by most recent
      * 
@@ -756,7 +674,7 @@ export interface PathsDictionary {
       config?: AxiosRequestConfig  
     ): OperationResponse<Paths.CreateHealthProfessional.Responses.$201>
   }
-  ['/api/health-professionals/{healthProfessional}']: {
+  ['/health-professionals/{healthProfessional}']: {
     /**
      * getHealthProfessional - Get a single health professional by ID
      * 
@@ -790,7 +708,7 @@ export interface PathsDictionary {
       config?: AxiosRequestConfig  
     ): OperationResponse<Paths.DeleteHealthProfessional.Responses.$204>
   }
-  ['/api/services']: {
+  ['/services']: {
     /**
      * listServices - List paginated services ordered by most recent
      * 
@@ -814,7 +732,7 @@ export interface PathsDictionary {
       config?: AxiosRequestConfig  
     ): OperationResponse<Paths.CreateService.Responses.$201>
   }
-  ['/api/services/{service}']: {
+  ['/services/{service}']: {
     /**
      * getService - Get a single service by ID
      * 
@@ -855,7 +773,6 @@ export type Client = OpenAPIClient<OperationMethods, PathsDictionary>
 
 export type AppointmentResource = Components.Schemas.AppointmentResource;
 export type AppointmentTypeEnum = Components.Schemas.AppointmentTypeEnum;
-export type GenericEnumResource = Components.Schemas.GenericEnumResource;
 export type HealthProfessionalResource = Components.Schemas.HealthProfessionalResource;
 export type ProfessionalTypeEnum = Components.Schemas.ProfessionalTypeEnum;
 export type ServiceResource = Components.Schemas.ServiceResource;

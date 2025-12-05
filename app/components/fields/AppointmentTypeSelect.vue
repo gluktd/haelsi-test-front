@@ -27,8 +27,9 @@ const {
 <template>
   <v-select
       v-model="appointmentType"
+      prepend-inner-icon="mdi-clipboard-text-outline"
       :loading="status == 'pending'"
-      label="Professional type"
+      label="Appointment type"
       :items="items"
       variant="outlined"
   />
