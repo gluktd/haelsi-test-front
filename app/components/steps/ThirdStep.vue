@@ -1,7 +1,19 @@
 <script setup lang="ts">
 import {useAppointmentStore} from "~/store/appointmentStore";
 
-const {step3} = useAppointmentStore()
+const {$client, $toast} = useNuxtApp();
+const store = useAppointmentStore()
+const { step3, isReadyToSubmit } = storeToRefs(store)
+
+async function submit() {
+  return  await $client.createAppointment({
+   ...store.payload
+  }).then(() => {
+    $toast.success('Appointment created successfully')
+  }).catch(error => {
+    $toast.error(error.response.data.message)
+  })
+}
 </script>
 
 <template>
@@ -28,4 +40,9 @@ const {step3} = useAppointmentStore()
       </v-col>
     </v-row>
   </v-card-text>
+  <v-card-actions>
+    <v-btn @click="submit" color="primary" :disabled="!isReadyToSubmit">
+      Submit
+    </v-btn>
+  </v-card-actions>
 </template>

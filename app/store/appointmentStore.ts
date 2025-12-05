@@ -1,6 +1,5 @@
 import {defineStore} from 'pinia'
 import {watch} from 'vue'
-
 // Import OpenAPI enums as types only
 import type {
     AppointmentTypeEnum,
@@ -26,6 +25,7 @@ export interface Step3Data {
     time: string | null
     notes: string
     email: string
+    name: string
 }
 
 export interface AppointmentFormState {
@@ -50,7 +50,8 @@ export const useAppointmentStore = defineStore('appointment', {
             date: null,
             time: null,
             notes: '',
-            email: ''
+            email: '',
+            name: ''
         },
     }),
 
@@ -73,15 +74,17 @@ export const useAppointmentStore = defineStore('appointment', {
         // Combined payload that can be sent to the API
         payload: (state) => {
             const {step1, step2, step3} = state
-            const datetime = step3.date && step3.time ? `${step3.date}T${step3.time}:00` : null
+            const d = new Date(step3.date || '');
+            d.setHours(step3.time.substr(0,2), step3.time.substr(3,2), 0, 0);
             return {
-                visitType: step1.visitType || null,
+                visit_format: step1.visitType || null,
                 serviceType: step1.serviceType || null,
                 professionalType: step1.professionalType || null,
-                appointmentType: step1.appointmentType || null,
-                serviceId: step2.serviceId,
-                professionalId: step2.professionalId,
-                datetime,
+                appointment_type: step1.appointmentType || null,
+                service_id: step2.serviceId,
+                health_professional_id: step2.professionalId,
+                start_date_time: d,
+                customer_email: step3.email,
                 notes: step3.notes || null,
             }
         },

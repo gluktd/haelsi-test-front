@@ -18,15 +18,19 @@ const {data: items} = useAsyncData("professionals",
       watch: () => props.professionalType
     }
 );
+
+const professionalId = defineModel("professionalId")
 </script>
 
 <template>
   <v-autocomplete
+      v-model="professionalId"
       label="Select professional"
       prepend-inner-icon="mdi-account"
       variant="outlined"
       :items="items" i
       tem-title="name"
+      item-value="id"
       item-props
   />
 </template>
